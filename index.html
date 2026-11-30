@@ -4,525 +4,332 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>案件に行く前に — HARIBOW</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ground: #0f0d0b;
-    --mirror: #1c1815;
-    --mirror-2: #241f1b;
-    --paper: #ece4d6;
-    --paper-muted: #a9a08e;
-    --paper-faint: #6f665a;
-    --rule: rgba(236, 228, 214, 0.13);
-    --accent-cool: #7fd1d6;
-    --accent-cool-soft: rgba(127, 209, 214, 0.14);
-    --accent-warm: #e8a94c;
-    --accent-warm-soft: rgba(232, 169, 76, 0.14);
-    --accent-neutral: #a79c8a;
-    --accent-neutral-soft: rgba(167, 156, 138, 0.14);
-    --shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.7);
-    --font-display: "Shippori Mincho", "Hiragino Mincho ProN", serif;
-    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
-    --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+    --bg: #ffffff;
+    --bg-alt: #f5f5f7;
+    --ink: #1d1d1f;
+    --ink-2: #6e6e73;
+    --ink-3: #86868b;
+    --line: #d2d2d7;
+    --link: #0066cc;
+    --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    --card-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro JP", "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 52px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
     margin: 0;
-    background: var(--ground);
-    color: var(--paper);
-    font-family: var(--font-body);
-    line-height: 1.8;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
     -webkit-font-smoothing: antialiased;
   }
 
-  .page { max-width: 1080px; margin: 0 auto; padding: 56px 24px 90px; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
 
-  .masthead {
-    position: relative; overflow: hidden;
-    border-bottom: 1px solid var(--rule); padding-bottom: 28px; margin-bottom: 28px;
-  }
-  .masthead::before {
-    content: ""; position: absolute; inset: -20% -40%; pointer-events: none;
-    background: linear-gradient(100deg, transparent 40%, rgba(236,228,214,0.10) 50%, transparent 60%);
-    transform: translateX(-120%);
-    animation: mirror-sweep 1.6s ease-out 0.3s 1 both;
-  }
-  @keyframes mirror-sweep {
-    to { transform: translateX(120%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .masthead::before { animation: none; display: none; }
-  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
 
-  .logo { height: 48px; width: auto; display: block; margin: 4px 0 20px; position: relative; }
-
-  .eyebrow {
-    font-family: var(--font-mono);
-    text-transform: uppercase; letter-spacing: 0.2em; font-size: 11.5px;
-    color: var(--paper-muted); margin: 0 0 16px; position: relative;
+  /* ナビ */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
+  .nav .wrap { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .nav img { height: 30px; width: auto; display: block; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 26px; }
+  .nav ul a { color: var(--ink); font-size: 12.5px; opacity: 0.8; }
+  .nav ul a:hover { opacity: 1; text-decoration: none; }
+  @media (max-width: 560px) { .nav ul { gap: 16px; } .nav ul a { font-size: 12px; } }
 
-  h1 {
-    font-family: var(--font-display);
-    font-weight: 700; font-size: clamp(32px, 5.4vw, 50px);
-    letter-spacing: 0.01em; text-wrap: balance; margin: 0 0 14px; position: relative;
+  /* ヒーロー */
+  .hero { text-align: center; padding: 96px 0 88px; }
+  .hero .eyebrow { margin: 0 0 10px; font-size: 19px; font-weight: 600; color: var(--ink-2); }
+  .hero h1 {
+    margin: 0; font-size: clamp(44px, 8vw, 80px); line-height: 1.08; font-weight: 700;
+    letter-spacing: -0.01em; word-break: auto-phrase;
   }
-
-  .lede { font-size: 14px; color: var(--paper-faint); max-width: 60ch; margin: 0; position: relative; }
-
-  nav.jump {
-    display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; position: relative;
+  .hero .lede {
+    margin: 22px auto 0; max-width: 32em; font-size: clamp(18px, 2.4vw, 22px);
+    line-height: 1.55; color: var(--ink-2); word-break: auto-phrase;
   }
-  nav.jump a {
-    font-family: var(--font-mono);
-    font-size: 12px; color: var(--paper-muted); text-decoration: none;
-    border: 1px solid var(--rule); padding: 7px 14px; border-radius: 999px;
+  .hero .ctas { margin-top: 34px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 22px; border-radius: 980px;
+    font-size: 16px; line-height: 1.2; transition: background 0.2s var(--ease);
   }
-  nav.jump a:hover { color: var(--paper); border-color: var(--paper-faint); }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #3a3a3c; text-decoration: none; }
+  .btn-text { color: var(--link); padding-left: 6px; padding-right: 6px; }
+  .btn-text::after { content: " ›"; }
 
-  section.block { margin-top: 50px; }
-
-  .block h2 {
-    font-family: var(--font-display);
-    font-size: 24px; font-weight: 700; letter-spacing: 0.01em;
-    display: flex; align-items: baseline; gap: 12px; margin: 0 0 8px;
+  /* セクション */
+  section.sec { padding: 96px 0; }
+  section.sec.alt { background: var(--bg-alt); }
+  .sec-head { text-align: center; margin-bottom: 52px; }
+  .sec-head .eyebrow { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--ink-3); }
+  .sec-head h2 {
+    margin: 0; font-size: clamp(32px, 5.4vw, 48px); line-height: 1.12; font-weight: 700;
+    letter-spacing: -0.005em; word-break: auto-phrase;
   }
-  .block h2 .num {
-    font-family: var(--font-mono); font-size: 13px; font-weight: 500;
-    letter-spacing: 0.04em; color: var(--paper-faint);
-  }
-  .block .sub { font-size: 13px; color: var(--paper-faint); margin: 0 0 22px; max-width: 60ch; }
+  .sec-head .desc { margin: 16px auto 0; max-width: 34em; font-size: 19px; color: var(--ink-2); word-break: auto-phrase; }
 
-  .block--cool h2 { color: var(--accent-cool); }
-  .block--warm h2 { color: var(--accent-warm); }
-  .block--neutral h2 { color: var(--accent-neutral); }
+  .group-label { margin: 56px 0 18px; font-size: 24px; font-weight: 700; }
+  .group-label:first-of-type { margin-top: 0; }
 
-  .video-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
-  }
-  .video-grid.narrow { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 760px) {
-    .video-grid, .video-grid.narrow { grid-template-columns: 1fr; }
-  }
+  /* 動画カード */
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid, .grid.two { grid-template-columns: 1fr; } }
 
-  .video-card {
-    background: var(--mirror); border: 1px solid var(--rule);
-    border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
+  .card {
+    background: var(--bg-alt); border-radius: 18px; overflow: hidden;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
   }
+  .alt .card { background: #fff; box-shadow: var(--card-shadow); }
+  .card:hover { transform: scale(1.015); box-shadow: var(--card-shadow-hover); }
+  @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; transform: none; } }
 
-  .video-frame {
-    position: relative; width: 100%; aspect-ratio: 16 / 10;
-    background: var(--mirror-2); cursor: pointer;
+  .frame {
+    position: relative; aspect-ratio: 16 / 9; background: #e8e8ed; cursor: pointer;
+    overflow: hidden; border: 0; padding: 0; width: 100%; display: block;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+  .card:hover .frame img { transform: scale(1.04); }
+  .frame .play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
   }
-  .video-frame iframe { width: 100%; height: 100%; border: 0; }
+  .frame .play svg { width: 18px; height: 18px; margin-left: 3px; }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-  .play-placeholder {
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
-    color: var(--paper-muted); font-size: 12px; font-family: var(--font-mono);
-  }
-  .play-placeholder .dot {
-    width: 44px; height: 44px; border-radius: 50%;
-    border: 1.4px solid currentColor; display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-body);
-  }
-  .video-card.cool .play-placeholder { color: var(--accent-cool); }
-  .video-card.warm .play-placeholder { color: var(--accent-warm); }
-  .video-card.neutral .play-placeholder { color: var(--accent-neutral); }
+  .meta { padding: 18px 20px 22px; }
+  .meta .tag { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .meta h3 { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 600; }
+  .meta a { display: inline-block; margin-top: 10px; font-size: 14px; }
+  .meta a::after { content: " ›"; }
 
-  .video-meta { padding: 12px 14px 14px; }
-  .video-title { margin: 0; font-size: 13.5px; font-weight: 500; }
-  .video-tag {
-    display: inline-block; margin-top: 6px; font-size: 10px; font-family: var(--font-mono);
-    letter-spacing: 0.05em; color: var(--paper-faint); text-transform: uppercase;
+  /* こんな時どうする？ */
+  .faq { max-width: 760px; margin: 0 auto; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    list-style: none; cursor: pointer; padding: 24px 4px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
   }
-  .video-open { display: block; margin-top: 8px; font-size: 11px; font-family: var(--font-mono); color: var(--paper-faint); text-decoration: none; }
-  .video-open:hover { color: var(--paper); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 6px; }
+  .faq .icon { flex: none; width: 22px; height: 22px; position: relative; transition: transform 0.3s var(--ease); }
+  .faq .icon::before, .faq .icon::after {
+    content: ""; position: absolute; left: 50%; top: 50%; background: var(--ink-2); border-radius: 1px;
+  }
+  .faq .icon::before { width: 14px; height: 1.6px; transform: translate(-50%, -50%); }
+  .faq .icon::after { width: 1.6px; height: 14px; transform: translate(-50%, -50%); }
+  .faq details[open] .icon { transform: rotate(45deg); }
+  .faq .body { padding: 0 4px 28px; color: var(--ink-2); font-size: 17px; }
+  .faq .body p { margin: 0 0 12px; }
+  .faq .body b { color: var(--ink); font-weight: 600; }
+  .faq .body a::after { content: " ›"; }
 
-  .subgroup-label {
-    font-family: var(--font-mono);
-    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em;
-    color: var(--paper-faint); margin: 26px 0 12px;
-  }
-  .subgroup-label:first-child { margin-top: 0; }
+  /* フッター */
+  footer { background: var(--bg-alt); border-top: 1px solid var(--line); padding: 28px 0 40px; }
+  footer p { margin: 0; font-size: 12px; line-height: 1.7; color: var(--ink-3); max-width: 44em; }
 
-  .diagram-panel {
-    background: var(--mirror); border: 1px solid var(--rule); border-radius: 12px;
-    padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 22px;
-  }
-  .diagram-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  @media (max-width: 560px) { .diagram-row { grid-template-columns: 1fr; } }
-  figure.diagram { margin: 0; background: var(--mirror-2); border-radius: 8px; padding: 14px 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  figure.diagram svg { width: 100%; height: auto; max-width: 120px; }
-  figcaption { font-size: 11px; color: var(--paper-muted); text-align: center; line-height: 1.6; }
-
-  .cue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  @media (max-width: 760px) { .cue-grid { grid-template-columns: repeat(2, 1fr); } }
-  .cue { background: var(--mirror-2); border-radius: 8px; padding: 14px 14px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-  .cue svg { width: 40px; height: 40px; }
-  .cue h3 { margin: 4px 0 0; font-size: 13px; font-weight: 700; }
-  .cue p { margin: 0; font-size: 11.5px; color: var(--paper-muted); line-height: 1.5; }
-
-  ul.points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  ul.points li { padding-left: 18px; position: relative; font-size: 14px; }
-  ul.points li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-cool); }
-  ul.points b { font-weight: 700; }
-
-  .practice-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .practice-tags span {
-    font-family: var(--font-mono);
-    font-size: 11.5px; padding: 6px 12px; border-radius: 999px;
-    background: var(--accent-warm-soft); color: var(--accent-warm);
-    border: 1px solid var(--accent-warm); font-weight: 500;
-  }
-
-  .ext-resources { border-top: 1px solid var(--rule); padding-top: 16px; }
-  .ext-resources p.label { margin: 0 0 8px; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--paper-faint); }
-  .ext-resources a { font-size: 13px; color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--rule); padding: 2px 0; display: block; margin-bottom: 6px; }
-  .ext-resources a:hover { color: var(--accent-cool); }
-
-  footer.note {
-    margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--rule);
-    font-size: 12px; color: var(--paper-faint); max-width: 60ch;
-  }
-  footer.note a { color: var(--paper-muted); }
-
-  .faq-list { display: flex; flex-direction: column; gap: 12px; }
-  .faq-item {
-    background: var(--mirror); border: 1px solid var(--rule); border-radius: 10px;
-    overflow: hidden;
-  }
-  .faq-item summary {
-    padding: 18px 20px; cursor: pointer; list-style: none;
-    display: flex; align-items: center; gap: 14px;
-    font-size: 15px; font-weight: 500;
-  }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary .faq-num {
-    font-family: var(--font-mono); font-size: 12px; color: var(--paper-faint); flex: none;
-  }
-  .faq-item summary .faq-q { flex: 1; }
-  .faq-item summary .faq-toggle { font-size: 18px; color: var(--paper-faint); flex: none; font-family: var(--font-mono); }
-  .faq-item[open] summary .faq-toggle { color: var(--accent-cool); }
-  .faq-item summary:focus-visible { outline: 2px solid var(--accent-cool); outline-offset: 2px; }
-  .faq-body { padding: 0 20px 22px 52px; font-size: 14px; color: var(--paper); }
-  .faq-body p { margin: 0 0 12px; }
-  .faq-body p:last-child { margin-bottom: 0; }
-  .faq-body a.jump-link {
-    display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono);
-    font-size: 12.5px; color: var(--accent-cool);
-    text-decoration: none; border-bottom: 1px solid var(--accent-cool); padding-bottom: 1px;
-  }
-  .faq-body .mini-tip-list { margin: 0 0 12px; padding-left: 18px; }
-  .faq-body .mini-tip-list li { margin-bottom: 6px; }
-  @media (max-width: 560px) {
-    .faq-item summary { gap: 10px; }
-    .faq-body { padding-left: 20px; }
-  }
+  /* スクロールで浮かび上がる */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 </style>
 </head>
 <body>
-<div class="page">
 
-  <header class="masthead">
-    <img class="logo" src="https://junyaunitydev.github.io/haribow-audition-second-site/assets/haribow-logo-white.png" alt="HARIBOW">
-    <p class="eyebrow">案件前プレップページ</p>
-    <h1>案件に行く前に</h1>
-    <p class="lede">鏡の前で最後に整える数分間 —— 立ち振る舞い・撮られ方・振り付け確認を1ページに集約。</p>
-    <nav class="jump">
-      <a href="#soudan">こんな時どうする？</a>
-      <a href="#behavior">01 立ち振る舞い</a>
-      <a href="#posing">02 写真を撮られるとき・ポージング</a>
-      <a href="#choreo">03 振り付け確認</a>
-    </nav>
-  </header>
+<nav class="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="ページの先頭へ"><img src="https://junyaunitydev.github.io/haribow-audition-second-site/assets/haribow-logo.png" alt="HARIBOW"></a>
+    <ul>
+      <li><a href="#soudan">こんな時どうする？</a></li>
+      <li><a href="#behavior">立ち振る舞い</a></li>
+      <li><a href="#choreo">振り付け</a></li>
+    </ul>
+  </div>
+</nav>
 
-  <section class="block block--cool" id="soudan">
-    <h2>こんな時どうする？</h2>
-    <p class="sub">本番前に頭をよぎりそうな悩みをタップすると、解決策が開きます。</p>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary><span class="faq-num">01</span><span class="faq-q">自分の見せ場がない曲パート、何していればいい？</span><span class="faq-toggle">+</span></summary>
-        <div class="faq-body">
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow reveal">案件前プレップ</p>
+    <h1 class="reveal">案件に行く前に。</h1>
+    <p class="lede reveal">立ち振る舞いと振り付けの確認を、この1ページで。</p>
+    <div class="ctas reveal">
+      <a class="btn btn-primary" href="#behavior">動画を見る</a>
+      <a class="btn btn-text" href="#soudan">こんな時どうする？</a>
+    </div>
+  </div>
+</header>
+
+<section class="sec alt" id="soudan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">こんな時どうする？</p>
+      <h2>本番前の迷いに、すぐ答え。</h2>
+      <p class="desc">気になる項目をタップすると開きます。</p>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>自分の見せ場がない曲パート、何していればいい？<span class="icon" aria-hidden="true"></span></summary>
+        <div class="body">
           <p>見せ場がない瞬間ほど「意識」が抜けやすい。全員で音・動きを揃える瞬間は、見せ場と同じくらい会場に伝わっている。</p>
-          <a class="jump-link" href="#behavior">→「全員で揃える時の意識」動画を見る</a>
+          <a href="#behavior">「全員で揃える時の意識」動画を見る</a>
         </div>
       </details>
-      <details class="faq-item">
-        <summary><span class="faq-num">02</span><span class="faq-q">どうアピールする？</span><span class="faq-toggle">+</span></summary>
-        <div class="faq-body">
+      <details>
+        <summary>どうアピールする？<span class="icon" aria-hidden="true"></span></summary>
+        <div class="body">
           <p>じゅんやが実演で解説してる動画がある。まずそのまま真似るところから。</p>
-          <a class="jump-link" href="#behavior">→「アピールの仕方解説」動画を見る</a>
+          <a href="#behavior">「アピールの仕方解説」動画を見る</a>
         </div>
       </details>
-      <details class="faq-item">
-        <summary><span class="faq-num">03</span><span class="faq-q">緊張で表情が固まる/真顔になる</span><span class="faq-toggle">+</span></summary>
-        <div class="faq-body">
+      <details>
+        <summary>緊張で表情が固まる／真顔になる<span class="icon" aria-hidden="true"></span></summary>
+        <div class="body">
           <p>「うー」「いー」の口の形を数回繰り返すと表情筋がほぐれる。口角は上げる、歯は見せない、顎の力を抜く。</p>
-          <a class="jump-link" href="#posing">→ 表情の作り方（撮影向け）を見る</a>
+          <a href="#behavior">「表情の作り方」動画を見る</a>
         </div>
       </details>
-      <details class="faq-item">
-        <summary><span class="faq-num">04</span><span class="faq-q">急に「写真撮るよ」って言われた時、とっさにどうする？</span><span class="faq-toggle">+</span></summary>
-        <div class="faq-body">
-          <p>3つだけ意識すればいい。</p>
-          <ul class="mini-tip-list">
-            <li>片脚に重心をかける（直立不動にしない）</li>
-            <li>口角を上げる</li>
-            <li>顎を少し引く</li>
-          </ul>
-          <a class="jump-link" href="#posing">→ 立ち方・表情の図解を見る</a>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-num">05</span><span class="faq-q">自分のキャラクターってどうやって確立する？</span><span class="faq-toggle">+</span></summary>
-        <div class="faq-body">
+      <details>
+        <summary>自分のキャラクターってどうやって確立する？<span class="icon" aria-hidden="true"></span></summary>
+        <div class="body">
           <p>「なりたい自分」型か「ありのまま」型か、どちらかをはっきりさせる方が強い。中間・ハイブリッドが一番弱い。</p>
           <p>本当の武器は、隠したい癖やコンプレックス、人と違う部分にあることが多い。「みんなと同じ振る舞い」を目指さない。</p>
           <p>まず直感で近いものを選んでみる：<b>アイドル系／クール系／情熱系／天然系／ストイック系</b>。どれかに寄せてみて、違和感があれば変えればいい。</p>
         </div>
       </details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="block block--cool" id="behavior">
-    <h2><span class="num">01</span>立ち振る舞い</h2>
-    <p class="sub">現場でのアピール・表情・意識の作り方。じゅんや／海野それぞれの解説動画。</p>
-    <div class="video-grid narrow">
-      <div class="video-card cool">
-        <div class="video-frame" data-youtubeid="KWp5JhMYXOY" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">アピールの仕方解説（じゅんやver.）</p>
-          <span class="video-tag">立ち振る舞い / アピール</span>
-          <a class="video-open" href="https://youtu.be/KWp5JhMYXOY" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
-      <div class="video-card warm">
-        <div class="video-frame" data-youtubeid="x4gxYqENrv8" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">表情の作り方（海野ver.）</p>
-          <span class="video-tag">立ち振る舞い / 表情</span>
-          <a class="video-open" href="https://youtu.be/x4gxYqENrv8" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
-      <div class="video-card cool">
-        <div class="video-frame" data-youtubeid="8KukBOLjis4" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">全員で揃える時の意識</p>
-          <span class="video-tag">立ち振る舞い / 意識</span>
-          <a class="video-open" href="https://youtu.be/8KukBOLjis4" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
+<section class="sec" id="behavior">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">立ち振る舞い</p>
+      <h2>見られている、を味方に。</h2>
+      <p class="desc">現場でのアピール・表情・意識の作り方。じゅんや／海野それぞれの解説動画。</p>
     </div>
-  </section>
-
-  <section class="block block--warm" id="posing">
-    <h2><span class="num">02</span>写真を撮られるとき・ポージング</h2>
-    <p class="sub">立ち方の基本と表情の作り方の図解まとめ（撮影・スナップ向け）。</p>
-
-    <div class="diagram-panel">
-      <div class="diagram-row">
-        <figure class="diagram">
-          <svg viewBox="0 0 100 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="62" y1="8" x2="62" y2="134" stroke="var(--paper-faint)" stroke-width="1" stroke-dasharray="2 4"/>
-            <circle cx="52" cy="18" r="10" stroke="var(--accent-cool)" stroke-width="2"/>
-            <path d="M52 28 Q59 46 54 66" stroke="var(--paper)" stroke-width="2"/>
-            <line x1="36" y1="34" x2="64" y2="39" stroke="var(--paper)" stroke-width="2"/>
-            <line x1="40" y1="70" x2="66" y2="64" stroke="var(--paper)" stroke-width="2"/>
-            <line x1="36" y1="34" x2="28" y2="56" stroke="var(--paper)" stroke-width="2"/>
-            <line x1="64" y1="39" x2="71" y2="58" stroke="var(--paper)" stroke-width="2"/>
-            <line x1="66" y1="64" x2="62" y2="131" stroke="var(--paper)" stroke-width="2.4"/>
-            <path d="M40 70 L30 96 L34 129" stroke="var(--paper)" stroke-width="1.6" stroke-dasharray="3 2"/>
-            <circle cx="62" cy="20" r="2.3" fill="var(--accent-cool)"/>
-            <circle cx="64" cy="39" r="2.3" fill="var(--accent-cool)"/>
-            <circle cx="66" cy="64" r="2.3" fill="var(--accent-cool)"/>
-            <circle cx="62" cy="131" r="2.3" fill="var(--accent-cool)"/>
-            <text x="66" y="144" font-size="7" fill="var(--paper-faint)" text-anchor="middle">重心側</text>
-            <text x="30" y="144" font-size="7" fill="var(--paper-faint)" text-anchor="middle">緩める側</text>
-          </svg>
-          <figcaption>片脚重心（コントラポスト）<br/>軸は体重側の耳〜肩〜腰〜くるぶし</figcaption>
-        </figure>
-
-        <figure class="diagram">
-          <svg viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M50 6C68 6 74 30 72 55C70 82 66 100 58 116C54 124 46 124 42 116C34 100 30 82 28 55C26 30 32 6 50 6Z" stroke="var(--paper-faint)" stroke-width="1.5"/>
-            <circle cx="50" cy="98" r="6" fill="var(--accent-cool-soft)" stroke="var(--accent-cool)" stroke-width="2"/>
-            <circle cx="33" cy="24" r="6" fill="var(--accent-cool-soft)" stroke="var(--accent-cool)" stroke-width="2"/>
-            <circle cx="63" cy="30" r="6" fill="var(--accent-cool-soft)" stroke="var(--accent-cool)" stroke-width="2"/>
-            <path d="M50 98 L33 24 L63 30 Z" stroke="var(--accent-cool)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
-          </svg>
-          <figcaption>重心3点<br/>かかと／親指の付け根／小指の付け根</figcaption>
-        </figure>
-
-        <figure class="diagram">
-          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="30" y="18" width="30" height="46" rx="8" transform="rotate(45 45 41)" stroke="var(--accent-cool)" stroke-width="2"/>
-            <path d="M38 80 L30 96 L46 92 Z" stroke="var(--paper)" stroke-width="1.6" fill="none"/>
-            <path d="M58 84 L70 94 L56 96 Z" stroke="var(--paper)" stroke-width="1.6" fill="none"/>
-            <rect x="6" y="4" width="16" height="10" rx="2" stroke="var(--paper-faint)" stroke-width="1.4"/>
-            <circle cx="14" cy="9" r="3" stroke="var(--paper-faint)" stroke-width="1.2"/>
-            <line x1="22" y1="9" x2="38" y2="30" stroke="var(--paper-faint)" stroke-width="1" stroke-dasharray="2 3"/>
-          </svg>
-          <figcaption>カメラに対し体を45度<br/>つま先はV字・Tスタンス</figcaption>
-        </figure>
-      </div>
-
-      <ul class="points">
-        <li><b>コントラポスト</b> — 片脚に重心をかけると、その側の骨盤が上がり反対側の肩が下がって背骨がS字を描く。左右対称の直立不動は不自然</li>
-        <li><b>軸</b> — 耳・肩・骨盤・膝・くるぶしは体重を乗せた脚側で一直線。反対の脚は軽く緩める</li>
-        <li><b>重心</b> — かかと＋親指の付け根＋小指の付け根の3点。足裏のアーチをクッションとして使う</li>
-        <li><b>スタンス</b> — 体重は後ろ足、前足は軽く膝を曲げてリラックス（Tスタンス）。カメラに対し体を45度</li>
-      </ul>
-
-      <div class="subgroup-label" style="margin:0;">表情の作り方（撮影向け）</div>
-      <div class="cue-grid">
-        <div class="cue">
-          <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="19" stroke="var(--accent-warm)" stroke-width="1.6"/><path d="M13 25c3 4 6 6 9 6s6-2 9-6" stroke="var(--accent-warm)" stroke-width="2" stroke-linecap="round"/></svg>
-          <h3>口角</h3><p>上げる。歯は見せない</p>
-        </div>
-        <div class="cue">
-          <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="19" stroke="var(--accent-warm)" stroke-width="1.6"/><ellipse cx="15" cy="20" rx="3.4" ry="2.2" stroke="var(--accent-warm)" stroke-width="1.8"/><ellipse cx="29" cy="20" rx="3.4" ry="2.2" stroke="var(--accent-warm)" stroke-width="1.8"/></svg>
-          <h3>目</h3><p>力まず、少し開く程度</p>
-        </div>
-        <div class="cue">
-          <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="19" stroke="var(--accent-warm)" stroke-width="1.6"/><path d="M14 28c2 3 5 4 8 4s6-1 8-4" stroke="var(--accent-warm)" stroke-width="2" stroke-linecap="round"/><path d="M22 30v3" stroke="var(--accent-warm)" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <h3>顎</h3><p>力を抜いて自然に</p>
-        </div>
-        <div class="cue">
-          <svg viewBox="0 0 44 44" fill="none"><path d="M22 8v10M17 14l5 4 5-4" stroke="var(--accent-warm)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 30c4 3 6 4 10 4s6-1 10-4" stroke="var(--accent-warm)" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <h3>呼吸</h3><p>「うー」「いー」でほぐす</p>
-        </div>
-      </div>
-
-      <div>
-        <p class="video-tag" style="display:block;margin-bottom:8px;">練習パターン</p>
-        <div class="practice-tags"><span>セクシー</span><span>強い</span><span>真剣</span><span>不機嫌っぽい</span></div>
-      </div>
-
-      <div class="ext-resources">
-        <p class="label">外部参考動画</p>
-        <a href="https://www.youtube.com/watch?v=26bfvWU3nQg" target="_blank" rel="noopener">Standing Posture — How to Stand Correctly</a>
-        <a href="https://www.youtube.com/watch?v=1qeQrdGJpGk" target="_blank" rel="noopener">how to do a Model Stance</a>
-        <a href="https://www.youtube.com/watch?v=aKobYKLL8No" target="_blank" rel="noopener">Face Expressions for Modeling and Acting</a>
-        <a href="https://www.youtube.com/watch?v=4zo4fWJpvHY" target="_blank" rel="noopener">Modeling 101: Facial Expressions to Look Good in Every Photo</a>
-      </div>
+    <div class="grid">
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="KWp5JhMYXOY" aria-label="アピールの仕方解説を再生"></button>
+        <div class="meta"><p class="tag">アピール</p><h3>アピールの仕方解説（じゅんやver.）</h3><a href="https://youtu.be/KWp5JhMYXOY" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="x4gxYqENrv8" aria-label="表情の作り方を再生"></button>
+        <div class="meta"><p class="tag">表情</p><h3>表情の作り方（海野ver.）</h3><a href="https://youtu.be/x4gxYqENrv8" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="8KukBOLjis4" aria-label="全員で揃える時の意識を再生"></button>
+        <div class="meta"><p class="tag">意識</p><h3>全員で揃える時の意識</h3><a href="https://youtu.be/8KukBOLjis4" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="block block--neutral" id="choreo">
-    <h2><span class="num">03</span>振り付け確認</h2>
-    <p class="sub">パート別の振り付け解説動画。担当パートを事前確認。</p>
-
-    <div class="subgroup-label">全員振り</div>
-    <div class="video-grid narrow">
-      <div class="video-card neutral">
-        <div class="video-frame" data-youtubeid="JQuHEpUHhXA" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">全員振り① 解説</p>
-          <a class="video-open" href="https://youtu.be/JQuHEpUHhXA" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
-      <div class="video-card neutral">
-        <div class="video-frame" data-youtubeid="Lv_wKTtzkRk" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">全員振り② 解説</p>
-          <a class="video-open" href="https://youtu.be/Lv_wKTtzkRk" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
-      <div class="video-card neutral">
-        <div class="video-frame" data-youtubeid="Wo4DzypmM4o" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">全員振り③ 解説</p>
-          <a class="video-open" href="https://youtu.be/Wo4DzypmM4o" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
+<section class="sec alt" id="choreo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">振り付け確認</p>
+      <h2>自分のパートを、先に。</h2>
+      <p class="desc">パート別の振り付け解説動画。担当パートを事前に確認。</p>
     </div>
 
-    <div class="subgroup-label">パート別</div>
-    <div class="video-grid">
-      <div class="video-card neutral">
-        <div class="video-frame" data-youtubeid="End1cp_Suno" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">ダンスパート1解説（じゅんやパートやる人向け）</p>
-          <a class="video-open" href="https://youtu.be/End1cp_Suno" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
-      <div class="video-card neutral">
-        <div class="video-frame" data-youtubeid="oEY5Wn_BWCU" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">ステップパート解説（りゅうすけパートやる人向け）</p>
-          <a class="video-open" href="https://youtu.be/oEY5Wn_BWCU" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
-      <div class="video-card neutral">
-        <div class="video-frame" data-youtubeid="WoUteaKnftc" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">ステップパート平面ver.（りゅうすけパート）解説</p>
-          <a class="video-open" href="https://youtu.be/WoUteaKnftc" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
-      <div class="video-card neutral">
-        <div class="video-frame" data-youtubeid="rXRuA3SrQk4" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">スピードパート解説（スピードやる人向け）</p>
-          <a class="video-open" href="https://youtu.be/rXRuA3SrQk4" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
-      <div class="video-card neutral">
-        <div class="video-frame" data-youtubeid="kwPurFt-_pk" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">フロアパート解説（海野パートやる人向け）</p>
-          <a class="video-open" href="https://youtu.be/kwPurFt-_pk" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
-      <div class="video-card neutral">
-        <div class="video-frame" data-youtubeid="hwnrWctq2iQ" onclick="loadVideo(this)">
-          <div class="play-placeholder"><span class="dot">▶</span>再生</div>
-        </div>
-        <div class="video-meta">
-          <p class="video-title">ダンスパート2解説（しゅうへいパートやる人向け）</p>
-          <a class="video-open" href="https://youtu.be/hwnrWctq2iQ" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-        </div>
-      </div>
+    <h3 class="group-label reveal">全員振り</h3>
+    <div class="grid">
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="JQuHEpUHhXA" aria-label="全員振り①を再生"></button>
+        <div class="meta"><p class="tag">全員振り</p><h3>全員振り① 解説</h3><a href="https://youtu.be/JQuHEpUHhXA" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="Lv_wKTtzkRk" aria-label="全員振り②を再生"></button>
+        <div class="meta"><p class="tag">全員振り</p><h3>全員振り② 解説</h3><a href="https://youtu.be/Lv_wKTtzkRk" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="Wo4DzypmM4o" aria-label="全員振り③を再生"></button>
+        <div class="meta"><p class="tag">全員振り</p><h3>全員振り③ 解説</h3><a href="https://youtu.be/Wo4DzypmM4o" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
     </div>
-  </section>
 
-  <footer class="note">
-    動画はすべてYouTube埋め込み（限定公開・haribow.dd@gmail.comチャンネル）。ログイン不要でリンクを知っていれば誰でも再生できます。カードをクリックすると読み込みます（初期表示を軽くするため遅延読み込み）。
-  </footer>
+    <h3 class="group-label reveal">パート別</h3>
+    <div class="grid two">
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="End1cp_Suno" aria-label="ダンスパート1解説を再生"></button>
+        <div class="meta"><p class="tag">じゅんやパートやる人向け</p><h3>ダンスパート1 解説</h3><a href="https://youtu.be/End1cp_Suno" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="oEY5Wn_BWCU" aria-label="ステップパート解説を再生"></button>
+        <div class="meta"><p class="tag">りゅうすけパートやる人向け</p><h3>ステップパート 解説</h3><a href="https://youtu.be/oEY5Wn_BWCU" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="WoUteaKnftc" aria-label="ステップパート平面ver.解説を再生"></button>
+        <div class="meta"><p class="tag">りゅうすけパート</p><h3>ステップパート 平面ver. 解説</h3><a href="https://youtu.be/WoUteaKnftc" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="rXRuA3SrQk4" aria-label="スピードパート解説を再生"></button>
+        <div class="meta"><p class="tag">スピードやる人向け</p><h3>スピードパート 解説</h3><a href="https://youtu.be/rXRuA3SrQk4" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="kwPurFt-_pk" aria-label="フロアパート解説を再生"></button>
+        <div class="meta"><p class="tag">海野パートやる人向け</p><h3>フロアパート 解説</h3><a href="https://youtu.be/kwPurFt-_pk" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+      <article class="card reveal">
+        <button class="frame" data-youtubeid="hwnrWctq2iQ" aria-label="ダンスパート2解説を再生"></button>
+        <div class="meta"><p class="tag">しゅうへいパートやる人向け</p><h3>ダンスパート2 解説</h3><a href="https://youtu.be/hwnrWctq2iQ" target="_blank" rel="noopener">YouTubeで開く</a></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-</div>
+<footer>
+  <div class="wrap">
+    <p>動画はすべてYouTubeの限定公開です。ログイン不要で、リンクを知っていれば誰でも再生できます。サムネイルを押すとその場で再生します。</p>
+  </div>
+</footer>
 
 <script>
-  function loadVideo(el) {
+  var PLAY = '<span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1.5v15l13-7.5z" fill="#1d1d1f"/></svg></span>';
+
+  document.querySelectorAll('.frame').forEach(function (el) {
     var id = el.getAttribute('data-youtubeid');
-    el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    el.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg">' + PLAY;
+    el.addEventListener('click', function () {
+      if (el.querySelector('iframe')) return;
+      el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="動画"></iframe>';
+    });
+  });
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
   }
 </script>
 </body>
