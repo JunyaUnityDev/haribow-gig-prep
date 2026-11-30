@@ -39,3 +39,5 @@ HARIBOWチームメンバー向け「案件に行く前に」プレップペー�
 - GitHub: `JunyaUnityDev/haribow-gig-prep`
 - `main` ブランチ運用
 - GitHub Pages: `main` ブランチ `/`（ルート）から配信
+- 公開URL: **https://prep.haribow.com/**（2026-11-30〜。`CNAME`ファイル＋ムームーDNSの `prep CNAME junyaunitydev.github.io`。HTTPS強制ON）。旧 `junyaunitydev.github.io/haribow-gig-prep/` は301で自動転送
+- 曲編集フォーム: https://prep.haribow.com/edit-request/
